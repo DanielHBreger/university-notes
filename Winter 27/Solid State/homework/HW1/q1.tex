@@ -1,0 +1,90 @@
+\section{Magnetoresistance}
+\begin{colbox}
+	\begin{enumerate}
+		\item Use the Drude equations of motion to find the conductivity tensor \(\sigma\) in the \(XY\) plane. Express your answer using the Drude conductivity \(\sigma_0 = n_e e^2\tau / m_e\) and the mobility coefficient \(\mu = e\tau/m\).
+		\item Turn the conductivity tensor into the resistance tensor \(\rho\) and show that \(\rho_{xx}\) does not depend on \(B\). Write the Hall conductivity explicitly. Explain qualitatively why there is no magnetoresistance.
+		\item Find an expression for\begin{equation}
+			\frac{\Delta\rho}{\rho_0} = \frac{\rho_{xx}(B)-\rho_{xx}(0)}{\rho_{xx}(0)}
+		\end{equation}
+		\item When does the expression from the last part become zero? Find the functional dependence of it at the limit of a weak magnetic field
+	\end{enumerate}
+\end{colbox}
+\subsection{Conductivity Tensor}
+In the training session we derived an expression for the equation of motion which includes the statistical treatment for collisions of electrons:
+\begin{equation}
+	m_e \overline{\vb{\dot{v}}} = -\frac{m_e}{\tau}\overline{\vb{v}} - e\ins{\vb{E}+\frac{1}{c}\overline{\vb{v}}\times\vb{B}}
+\end{equation}
+using the definition of the current density
+\begin{equation}
+	\vb{j} = -en_e \overline{\vb{v}}
+\end{equation}
+we can rewrite, assuming a steady state (\(\dot{\vb{j}}=0\))
+\begin{equation}
+	\frac{m_e \vb{j}}{n_e e\tau} = e\ins{\vb{E}-\frac{1}{en_e c}\vb{j}\times\vb{B}}
+\end{equation}
+rearranging to 
+\begin{equation}
+	\vb{j} = \sigma_0 \ins{\vb{E}-\frac{1}{en_e c}\vb{j}\times\vb{B}}
+\end{equation}
+expanding and moving sides
+\begin{equation}
+	\vb{j} + \frac{\sigma_0}{en_e c}\vb{j}\times\vb{B} = \sigma_0 \vb{E}
+\end{equation}
+looking at the \(x\) and \(y\) components
+\begin{align}
+	j_x + \frac{\sigma_0}{en_e c}j_y B &= \sigma_0 E_x\\
+	j_y - \frac{\sigma_0}{en_e c}j_x B &= \sigma_0 E_y
+\end{align}
+therefore 
+\begin{equation}
+	\begin{pmatrix}
+		1 & \frac{\sigma_0}{en_e c}B\\ -\frac{\sigma_0}{en_e c}B & 1
+	\end{pmatrix}\begin{pmatrix}
+		j_x\\j_y
+	\end{pmatrix} = \sigma_0\begin{pmatrix}
+		E_x\\ E_y
+	\end{pmatrix}
+\end{equation}
+therefore 
+\begin{equation}
+	\begin{pmatrix}
+		j_x\\j_y
+	\end{pmatrix} = \frac{\sigma_0}{1+\ins{\frac{\sigma_0 B}{en_e c}}^2}\begin{pmatrix}
+		1 & -\frac{\sigma_0}{en_e c}B\\ \frac{\sigma_0}{en_e c}B & 1
+	\end{pmatrix}\begin{pmatrix}
+		E_x\\ E_y
+	\end{pmatrix}
+\end{equation}
+therefore 
+\begin{equation}
+	\sigma = \frac{\sigma_0}{1+\ins{\frac{\sigma_0 B}{en_e c}}^2}\begin{pmatrix}
+		1 & -\frac{\sigma_0}{en_e c}B\\ \frac{\sigma_0}{en_e c}B & 1
+	\end{pmatrix}
+\end{equation}
+noticing that
+\begin{equation}
+	\mu/\sigma_0 = \frac{e\tau}{m_e}\frac{m_e}{n_e e^2\tau} = \frac{1}{n_e e}
+\end{equation}
+we can rewrite
+\begin{equation}
+	\sigma = \frac{\sigma_0}{1+\ins{\frac{\mu}{c}B}^2}\begin{pmatrix}
+		1 & -\frac{\mu}{c}B\\ \frac{\mu}{c}B & 1
+	\end{pmatrix}
+\end{equation}
+\subsection{Resistance Tensor}
+The resistance tensor is defined as 
+\begin{equation}
+	\vb{E} = \vb{\rho}\vb{j}
+\end{equation}
+so we just need to invert the conductivity tensor
+\begin{equation}
+	\vb{\rho} = \frac{1}{\sigma_0}\begin{pmatrix}
+		1 & \frac{\mu}{c}B\\ -\frac{\mu}{c}B & 1
+	\end{pmatrix}
+\end{equation}
+and we can directly see \(\rho_{xx}\) doesn't depend on \(B\) and the Hall conductivity is 
+\begin{equation}
+	\sigma_{xy} = -\frac{\sigma_0}{1+\ins{\frac{\mu}{c}B}^2}\frac{\mu}{c}B
+\end{equation}
+There is no magnetoresistance because the magnetic field creates a force only in directions perpendicular to the movement of the electrons, which itself is balanced out by the electric field created by the excess electrons on the side the magnetic field pushes them to, in a steady state.
+\subsection{Longitudinal Resistance Change}
