@@ -1,0 +1,44 @@
+\section{Heat Capacity of an ideal electron gas in d dimensions}
+\subsection{Number of states}
+The volume of a \(d\) dimensional hypersphere of radius \(k\) is 
+\begin{equation}
+    V = \frac{\pi^{d/2}}{\Gamma\ins{\frac{d}{2}+1}} k^d
+\end{equation}
+each state occupies \(\frac{\ins{2\pi}^d}{V}\) (including spin, giving the factor of 2) so the number of states is, replacing \(k=\ins{\frac{2m\epsilon}{\hbar^2}}^{1/2}\)
+\begin{equation}
+    N(\epsilon) = \frac{2\pi^{d/2}V}{\ins{2\pi}^d\Gamma\ins{\frac{d}{2}+1}} \ins{\frac{2m\epsilon}{\hbar^2}}^{d/2}
+\end{equation}
+from here we find 
+\begin{equation}
+    g(\epsilon)=\frac{1}{V}\dv{N}{\epsilon}=\frac{d\pi^{d/2}}{\ins{2\pi}^d\Gamma\ins{\frac{d}{2}+1}} \ins{\frac{2m}{\hbar^2}}^{d/2}\epsilon^{d/2-1}
+\end{equation}
+\subsection{Fermi Enegy}
+to find the fermi energy we integrate
+\begin{equation}
+    n = \int_{0}^{\epsilon_f} g(\epsilon)\dd{\epsilon}=A\int_{0}^{\epsilon_f} \epsilon^{d/2-1}\dd{\epsilon} = \frac{2A}{d}\epsilon_f^{d/2}
+\end{equation}
+rearranging 
+\begin{equation}
+    \epsilon_f = \ins{\frac{nd}{2A}}^{2/d}
+\end{equation}
+Looking at the Sommerfeld expansion with \(g\)
+\begin{equation}
+    n=\int_{0}^{\mu}g(\epsilon)\dd{\epsilon}+\frac{\pi^2}{6}\ins{k_B T}^2 g'(\mu)
+\end{equation}
+expanding to first order 
+\begin{equation}
+    n = n + \ins{\mu-\epsilon_f}g(\epsilon_f)+\frac{\pi^2}{6}\ins{k_B T}^2g'(\epsilon_f)
+\end{equation}
+rearranging for \(\mu\)
+\begin{equation}
+    \mu = \epsilon_f -\frac{\pi^2}{6}\ins{k_B T}^2\frac{g'(\epsilon_f)}{g(\epsilon_f)}
+\end{equation}
+inserting \(g(\epsilon)=A\epsilon^{d/2-1}\)
+\begin{equation}
+    \mu = \epsilon_f \ins{1-\frac{\pi^2}{6}\ins{\frac{d}{2}-1}\ins{\frac{k_B T}{\epsilon_f}}^2}
+\end{equation}
+\subsection{Average energy}
+The energy density is 
+\begin{equation}
+    u = \int_{0}^{\infty}\epsilon g(\epsilon)f(\epsilon)\dd{\epsilon} = A\int_{0}^{\infty}\frac{\epsilon^{d/2}}{e^{\beta\ins{\epsilon-\mu}}-1}\dd{\epsilon}
+\end{equation}

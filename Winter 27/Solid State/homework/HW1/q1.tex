@@ -88,3 +88,64 @@ and we can directly see \(\rho_{xx}\) doesn't depend on \(B\) and the Hall condu
 \end{equation}
 There is no magnetoresistance because the magnetic field creates a force only in directions perpendicular to the movement of the electrons, which itself is balanced out by the electric field created by the excess electrons on the side the magnetic field pushes them to, in a steady state.
 \subsection{Longitudinal Resistance Change}
+For convenience I'll define
+\begin{equation}
+	\beta_i = \frac{\mu_i}{c}B
+\end{equation}
+and 
+\begin{equation}
+	\sigma_{tot} = \begin{pmatrix}
+		\sigma_{xx}&\sigma_{xy}\\-\sigma_{xy}&\sigma_{xx}
+	\end{pmatrix}
+\end{equation}
+where
+\begin{align}
+	\sigma_{xx} = \frac{\sigma_1}{1+\beta_1^2}+\frac{\sigma_2}{1+\beta_2^2} && \sigma_{xy} = -\ins{\frac{\sigma_1\beta_1}{1+\beta_1^2}+\frac{\sigma_2\beta_2}{1+\beta_2^2}}
+\end{align}
+with a common denominator
+\begin{align}
+	\sigma_{xx} = \frac{\sigma_1\ins{1+\beta_2^2}+\sigma_2\ins{1+\beta_1^2}}{\ins{1+\beta_1^2}\ins{1+\beta_2^2}} && \sigma_{xy} = -\frac{\sigma_1\beta_1\ins{1+\beta_2^2}+\sigma_2\beta_2\ins{1+\beta_1^2}}{\ins{1+\beta_1^2}\ins{1+\beta_2^2}}
+\end{align}
+to find the resistance we invert the matrix
+\begin{equation}
+	\rho_{tot} = \frac{1}{\sigma_{xx}^2+\sigma_{xy}^2}\begin{pmatrix}
+		\sigma_{xx}&-\sigma_{xy}\\\sigma_{xy}&\sigma_{xx}
+	\end{pmatrix}
+\end{equation}
+therefore
+\begin{equation}
+	\rho_{xx} = \frac{\sigma_{xx}}{\sigma_{xx}^2+\sigma_{xy}^2}
+\end{equation}
+inserting the sigmas
+\begin{equation}
+	\rho_{xx} = \ins{1+\beta_1^2}\ins{1+\beta_2^2}\frac{\sigma_1\ins{1+\beta_2^2}+\sigma_2\ins{1+\beta_1^2}}{\ins{\sigma_1\ins{1+\beta_2^2}+\sigma_2\ins{1+\beta_1^2}}^2+\ins{\sigma_1\beta_1\ins{1+\beta_2^2}+\sigma_2\beta_2\ins{1+\beta_1^2}}^2}
+\end{equation}
+which simplifies to
+\begin{equation}
+	\rho_{xx}=\frac{\sigma_1+\sigma_2+\sigma_1\beta_2^2+\sigma_2\beta_1^2}{\ins{\sigma_1+\sigma_2}^2+\ins{\sigma_1\beta_2+\sigma_2\beta_1}^2}
+\end{equation}
+if \(B=0\) then \(\beta =0\) so 
+\begin{equation}
+	\rho_{0} = \frac{1}{\sigma_1+\sigma_2}
+\end{equation}
+therefore 
+\begin{align}
+	\frac{\Delta\rho}{\rho_0}&=\frac{\rho_{xx}}{\rho_0}-1= \frac{\ins{\sigma_1+\sigma_2}\ins{\sigma_1+\sigma_2+\sigma_1\beta_2^2+\sigma_2\beta_1^2}}{\ins{\sigma_1+\sigma_2}^2+\ins{\sigma_1\beta_2+\sigma_2\beta_1}^2}-1\\
+	&= \frac{\ins{\sigma_1+\sigma_2}\ins{\sigma_1\beta_2^2+\sigma_2\beta_1^2}-\ins{\sigma_1\beta_2+\sigma_2\beta_1}^2}{\ins{\sigma_1+\sigma_2}^2+\ins{\sigma_1\beta_2+\sigma_2\beta_1}^2}\\
+	&= \frac{\sigma_1^2\beta_2^2+\sigma_1\sigma_2\beta_1^2+\sigma_1\sigma_2\beta_2^2+\sigma_2^2\beta_1^2-\sigma_1^2\beta_2^2-2\sigma_1\sigma_2\beta_1\beta_2-\sigma_2^2\beta_1^2}{\ins{\sigma_1+\sigma_2}^2+\ins{\sigma_1\beta_2+\sigma_2\beta_1}^2}\\
+	&= \frac{\sigma_1\sigma_2\ins{\beta_1-\beta_2}^2}{\ins{\sigma_1+\sigma_2}^2+\ins{\sigma_1\beta_2+\sigma_2\beta_1}^2}
+\end{align}
+substituting back \(\beta_i=\frac{\mu_i}{c}B\)
+\begin{equation}
+	\frac{\Delta\rho}{\rho_0}=\frac{\sigma_1\sigma_2\ins{\mu_1-\mu_2}^2\ins{\frac{B}{c}}^2}{\ins{\sigma_1+\sigma_2}^2+\ins{\sigma_1\mu_2+\sigma_2\mu_1}^2\ins{\frac{B}{c}}^2}\label{eq30}
+\end{equation}
+
+\subsection{dependence on magnetic field}
+\cref{eq30} becomes zero when \(\mu_1=\mu_2\) or when \(B=0\). In the weak field limit, we can rewrite 
+\begin{equation}
+	\frac{\Delta\rho}{\rho_0}=\frac{\sigma_1\sigma_2\ins{\mu_1-\mu_2}^2}{\ins{\sigma_1+\sigma_2}^2c^2}B^2
+\end{equation}
+so
+\begin{equation}
+	\frac{\Delta\rho}{\rho_0} \propto B^2
+\end{equation}
