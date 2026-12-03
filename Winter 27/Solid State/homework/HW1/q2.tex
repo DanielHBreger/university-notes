@@ -40,5 +40,44 @@ inserting \(g(\epsilon)=A\epsilon^{d/2-1}\)
 \subsection{Average energy}
 The energy density is 
 \begin{equation}
-    u = \int_{0}^{\infty}\epsilon g(\epsilon)f(\epsilon)\dd{\epsilon} = A\int_{0}^{\infty}\frac{\epsilon^{d/2}}{e^{\beta\ins{\epsilon-\mu}}-1}\dd{\epsilon}
+    u = \int_{0}^{\infty}\epsilon g(\epsilon)f(\epsilon)\dd{\epsilon} = A\int_{0}^{\infty}\frac{\epsilon^{d/2}}{e^{\beta\ins{\epsilon-\mu}}+1}\dd{\epsilon}
 \end{equation}
+defining \(x=\beta\epsilon \implies \dd{\epsilon}=\frac{\dd{x}}{\beta}\)
+\begin{equation}
+    u = \frac{A}{\beta^{d/2+1}}\int_{0}^{\infty}\frac{x^{d/2}}{e^{x-\beta\mu}+1}\dd{x}
+\end{equation}
+\subsection{heat capacity per unit volume}
+Defining \(z=\beta\mu\) and applying the Sommerfeld expansion
+\begin{equation}
+    u=\frac{A}{\beta^{d/2+1}}\left[\int_{0}^{z}x^{d/2}dx+\frac{\pi^{2}}{6}\left(\frac{d}{2}z^{d/2-1}\right)\right]
+\end{equation}
+which becomes
+\begin{equation}
+    u=\frac{A}{\beta^{d/2+1}}z^{d/2-1}\left(\frac{z^{2}}{d/2+1}+\frac{d\pi^{2}}{12}\right)
+\end{equation}
+returning to actual variables
+\begin{equation}
+    u=\frac{A}{d/2+1}\mu^{d/2+1}+\frac{d\pi^{2}}{12}A\mu^{d/2-1}(k_{B}T)^{2}
+\end{equation}
+inserting \(\mu\) and expanding to first order in \(T\)
+\begin{equation}
+    u\approx\frac{A}{d/2+1}\epsilon_{f}^{d/2+1}-\frac{\pi^{2}}{6}\left(\frac{d}{2}-1\right)A\epsilon_{f}^{d/2-1}(k_{B}T)^{2}+\frac{d\pi^{2}}{12}A\epsilon_{f}^{d/2-1}(k_{B}T)^{2}
+\end{equation}
+combining terms
+\begin{equation}
+    u\approx\frac{A}{d/2+1}\epsilon_{f}^{d/2+1}+\frac{\pi^{2}}{6}\left(\frac{d}{2}+1\right)A\epsilon_{f}^{d/2-1}(k_{B}T)^{2}
+\end{equation}
+plugging in \(A=\frac{nd}{2\epsilon_f^{d/2}}\)
+\begin{equation}
+    u\approx u_{0}+\frac{\pi^{2}}{6}g(\epsilon_{f})(k_{B}T)^{2}=u_{0}+\frac{d\pi^{2}}{12}n\frac{(k_{B}T)^{2}}{\epsilon_{f}}
+\end{equation}
+and differentiating by \(T\) to find the heat capacity per unit volume
+\begin{equation}
+    c_{V}=\frac{d\pi^{2}}{6}nk_{B}\left(\frac{k_{B}T}{\epsilon_{f}}\right)=\frac{d\pi^{2}}{6}nk_{B}\left(\frac{T}{T_{F}}\right)
+\end{equation}
+\subsection{high temperature limit}
+in the high emperature limit we can use the classical limit of the fermi-dirac distribution
+\begin{equation}
+    f(\epsilon)\approx e^{-\beta\ins{\epsilon-\mu}}
+\end{equation}
+so the energy density becomes
