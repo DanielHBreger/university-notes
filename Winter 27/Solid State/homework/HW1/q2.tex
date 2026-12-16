@@ -65,7 +65,7 @@ inserting \(\mu\) and expanding to first order in \(T\)
 \end{equation}
 combining terms
 \begin{equation}
-    u\approx\frac{A}{d/2+1}\epsilon_{f}^{d/2+1}+\frac{\pi^{2}}{6}\left(\frac{d}{2}+1\right)A\epsilon_{f}^{d/2-1}(k_{B}T)^{2}
+    u\approx\frac{A}{d/2+1}\epsilon_{f}^{d/2+1}+\frac{\pi^{2}}{6}A\epsilon_{f}^{d/2-1}(k_{B}T)^{2}
 \end{equation}
 plugging in \(A=\frac{nd}{2\epsilon_f^{d/2}}\)
 \begin{equation}
@@ -76,8 +76,30 @@ and differentiating by \(T\) to find the heat capacity per unit volume
     c_{V}=\frac{d\pi^{2}}{6}nk_{B}\left(\frac{k_{B}T}{\epsilon_{f}}\right)=\frac{d\pi^{2}}{6}nk_{B}\left(\frac{T}{T_{F}}\right)
 \end{equation}
 \subsection{high temperature limit}
-in the high emperature limit we can use the classical limit of the fermi-dirac distribution
+in the high emperature limit we can use the classic limit of the fermi-dirac distribution
 \begin{equation}
     f(\epsilon)\approx e^{-\beta\ins{\epsilon-\mu}}
 \end{equation}
-so the energy density becomes
+so the number of states is 
+\begin{equation}
+    n = \int_{0}^{\infty}g(\epsilon)f(\epsilon)\dd{\epsilon} = Ae^{\beta\mu}\ins{k_B T}^{d/2}\int_{0}^{\infty}x^{d/2-1}e^{-x}\dd{x} = Ae^{\beta\mu}\ins{k_B T}^{d/2}\Gamma(d/2)
+\end{equation}
+and the energy is 
+\begin{equation}
+    u = \int_{0}^{\infty}\epsilon g(\epsilon)f(\epsilon)\dd{\epsilon} = Ae^{\beta\mu}\ins{k_B T}^{d/2+1}\int_{0}^{\infty}x^{d/2}e^{-x}\dd{x} = Ae^{\beta\mu}\ins{k_B T}^{d/2+1}\Gamma(d/2+1)
+\end{equation}
+we can simplify this by inserting n into u and using \(\Gamma(d/2+1)=\frac{d}{2}\Gamma(d/2)\)
+\begin{equation}
+    u = \frac{d}{2}nk_b T
+\end{equation}
+giving us the heat capacity
+\begin{equation}
+    c_V = \pdv{u}{T} = \frac{d}{2}nk_B
+\end{equation}
+this result is only half the classical solution.
+\subsection{drawing}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.75\textwidth]{Screenshot 2026-12-03 124847.png}
+    \caption{The heat capacity in units of \(nk_B\) over the system temperature in units of \(T_F\), for \(d=1\) in blue, \(d=2\) in green, and \(d=3\) in red. In the high temperature limit, the heat capacity is constant, while at the low temperature limit it is linear in \(T\). The two limits are joined together by connecting the lines.}
+\end{figure}
