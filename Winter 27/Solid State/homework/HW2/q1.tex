@@ -2,13 +2,13 @@
 \subsection{Cubic Lattice}
 First we define the primitive translation vectors for the cubic lattice:
 \begin{align}
-	\vb{a_1}=a\vu{x} && \vb{a_2}=a\vu{y} && \vb{a_3}=a\vu{z}
+	\vb{a_0}=0&&\vb{a_1}=a\vu{x} && \vb{a_2}=a\vu{y} && \vb{a_3}=a\vu{z}
 \end{align}
 this creates the cubic lattice. As for the atoms embedded within the lattice, we see we also have 6 face centered atoms so we'll need 3 more basis vectors, since the other 3 will come from the other cubes touching this one.
 \begin{align}
 	\vb{r_1}=\frac{a}{2}\ins{\vu{x}+\vu{z}} && \vb{r_2}=\frac{a}{2}\ins{\vu{x}+\vu{y}} && \vb{r_3}=\frac{a}{2}\ins{\vu{y}+\vu{z}}
 \end{align}
-\subsection{Reciprocal Lattice}
+\subsection{Inverse Lattice}
 using the definition
 \begin{align}
 	\vb{b_1}=2\pi\frac{\vb{a_2}\times\vb{a_3}}{V} && \vb{b_2}=2\pi\frac{\vb{a_3}\times\vb{a_1}}{V} && \vb{b_3}=2\pi\frac{\vb{a_1}\times\vb{a_2}}{V}
@@ -23,6 +23,104 @@ so
 \end{align}
 so 
 \begin{equation}
-	G_{hkl}=\frac{2\pi h}{a}\vu{x}+\frac{2\pi k}{a}\vu{y} + \frac{2\pi l}{a}\vu{z}
+	G_{hkl}=\frac{2\pi h}{a}\vu{x}+\frac{2\pi k}{a}\vu{y} + \frac{2\pi l}{a}\vu{z}\label{eq:G_cubic}
 \end{equation}
 \subsection{Bravais Lattice}
+We can use the vectors \(\vb{r_i}\), we only need to show they are primitive. We'll notice we can reproduce the original primitive vectors by
+\begin{align}
+	\vb{a_1}=\vb{r_1}+\vb{r_2}-\vb{r_3} && \vb{a_2}=\vb{r_2}+\vb{r_3}-\vb{r_1} && \vb{a_3}=\vb{r_1}+\vb{r_3}-\vb{r_2}
+\end{align}
+and checking the volume created by the vectors \(\vb{r_i}\)
+\begin{equation}
+	V = \abs{\vb{r_1}\cdot\ins{\vb{r_2}\times\vb{r_3}}} = \frac{a^3}{4}
+\end{equation}
+therefore they are primitive. To see how many nearest neighbors each point has, we can look at any point so I choose to look at one of the corners of the lattice for convenience. The closest atoms to it are the face centered atoms which are at a distance of \(a/\sqrt{2}\). The corner is surrounded by 8 cubes, each having 3 face centered closest atoms, giving an upper bound of 24 atoms. But the cubes share some of their faces, manually counting left 12 atoms.
+\subsection{Inverse Lattice 2}
+By definition the inverse lattice's vectors are 
+\begin{align}
+	\vb{b_1}=\frac{2\pi}{V}\ins{\vb{a_2'}\times\vb{a_3'}} && \vb{b_2}=\frac{2\pi}{V}\ins{\vb{a_3'}\times\vb{a_1'}} && \vb{b_3}=\frac{2\pi}{V}\ins{\vb{a_1'}\times\vb{a_2'}}
+\end{align}
+inserting our vectors and volume 
+\begin{align}
+	\vb{b_1} = \frac{2\pi}{a}\ins{\vu{x}-\vu{y}+\vu{z}} && \vb{b_2}=\frac{2\pi}{a}\ins{-\vu{z}+\vu{x}+\vu{y}} && \vb{b_3}=\frac{2\pi}{a}\ins{\vu{z}+\vu{y}-\vu{x}}
+\end{align}
+so the general inverse vector is 
+\begin{equation}
+	\vb{G_{hkl}'}=\frac{2\pi}{a}\ins{\ins{h+k-l}\vu{x}+\ins{k-h+l}\vu{y}+\ins{h-k+l}\vu{z}}\label{eq:G_prime}
+\end{equation}
+A BCC lattice is of the form \(\frac{b}{2}\ins{\pm\vu{x}+\pm\vu{y}+\pm\vu{z}}\). We can notice that we indeed fit this form from \(\vb{G'}\), where the side length is \(b=\frac{4\pi}{a}\).
+\subsection{Smallest dispersion}
+We know that 
+\begin{equation}
+	\abs{\vb{G_{hkl}'}} = \abs{q}= \frac{4\pi}{\lambda_X}\sin\theta_B
+\end{equation}
+so 
+\begin{equation}
+	\theta_B = \arcsin\left({\frac{\lambda_X }{4\pi}\abs{\vb{G_{hkl}'}}}\right)\label{theta B}
+\end{equation}
+to find the smallest angles we need the smallest values for \(\abs{\vb{G_{hkl}'}}\) which isn't \(0\). It's size is 
+\begin{equation}
+	\abs{\vb{G}} = \frac{2\pi}{a}\sqrt{n_x^2+n_y^2+n_z^2}
+\end{equation}
+where 
+\begin{align}
+	n_x = h+k-l && n_y=k-h+l && n_z = h-k+l\label{eq:n_components}
+\end{align}
+The smallest nonzero choice for \(h,k,l\) are, for example, \(1,0,0\) which give \(\vb{n}=\ins{1,-1,1}\) and
+\begin{equation}
+	\abs{\vb{G}} = \frac{2\pi}{a}\sqrt{3}
+\end{equation}
+and the second smallest would be \(1,1,0\) for which \(\vb{n}=\ins{2,0,0}\) and
+\begin{equation}
+	\abs{\vb{G}} = \frac{4\pi}{a}
+\end{equation}
+inserting these into \cref{theta B} gives 
+\begin{equation}
+	\theta_{B,1} = \arcsin\left({\frac{\sqrt{3} }{2}\frac{\lambda_X}{a}}\right) = [\text{inserting\ldots}]  \approx 19^\circ
+\end{equation}
+giving a minimum scattering angle of \(\theta_1\approx38^\circ\). The second scattering angle is 
+\begin{equation}
+	\theta_{B,2} = \arcsin\left({\frac{\lambda_X}{a}}\right) = [\text{inserting\ldots}]  \approx 22^\circ
+\end{equation}
+giving \(\theta_2\approx44^\circ\).
+\subsection{Form factor}
+The form factor is defined as 
+\begin{equation}
+	f(\vb{G}) = \int_{\reals^3}n(\vb{r})e^{-i\vb{G}\cdot\vb{r}}\dd[3]{r}
+\end{equation}
+since we're treating the scattering as from a sphere we switch to spherical coordinates
+\begin{align}
+	f(\vb{G})&=n_0\int_{0}^{R}r^2\dd{r}\int_{0}^{\pi}e^{-iGr\cos\theta}\sin\theta\dd{\theta}\int_{0}^{2\pi}\dd\varphi\\
+	&= 2\pi n_0\int_{0}^{R}r^2\dd{r}\int_{0}^{\pi}e^{-iGr\cos\theta}\sin\theta\dd{\theta}
+\end{align}
+substituting \(u=\cos\theta \implies \dd{u}=-\sin\theta\dd{\theta}\):
+\begin{align}
+	f(\vb{G}) &= 2\pi n_0\int_{0}^{R}r^2\dd{r}\int_{-1}^{1}e^{-iGru}\dd{u}\\
+	&= 2\pi n_0\int_{0}^{R}r^2\left.\left[\frac{e^{-iGru}}{-iGr}\right]\right\vert_{-1}^{1}\dd{r}\\
+	&= 2\pi n_0\int_{0}^{R}r^2\frac{e^{iGr}-e^{-iGr}}{iGr}\dd{r}\\
+	&= \frac{4\pi n_0}{G}\int_{0}^{R}r\sin(Gr)\dd{r}\\
+	&= \frac{4\pi n_0}{G}\left(\left.\left[-\frac{r\cos(Gr)}{G}\right]\right\vert_{0}^{R} + \frac{1}{G}\int_{0}^{R}\cos(Gr)\dd{r}\right)\\
+	&= \frac{4\pi n_0}{G^3}\Big(\sin(GR) - GR\cos(GR)\Big)
+\end{align}
+therefore 
+\begin{equation}
+	\frac{I_1}{I_2}=\frac{g_1\abs{f(G_1)}^2}{g_2\abs{f(G_2)}^2}=\frac{g_1}{g_2}\ins{\frac{G_2^3\ins{\sin\ins{G_1 R}-G_1 R\cos\ins{G_1 R}}}{G_1^3 \ins{\sin\ins{G_2 R}-G_2R\cos\ins{G_2 R}}}}^2
+\end{equation}
+where \(g_{1,2}\) are the multiplicities of the inverse lattice vectors. For \(g_1\) we need \(\abs{n_i}=1\) so \(n_1=\pm1\) so \(g_1=2^3=8\). For \(g_2\) we need \(n_i=\pm2,n_j=0,n_k=0\) for \(i\neq j\neq k\), so \(g_2=2\cdot3=6\). Plugging these and the numbers given in the question gives
+\begin{equation}
+	\frac{I_1}{I_2}=\dots\approx8.1
+\end{equation}
+\subsection{Smaller angles}
+Using the inverse lattice from \cref{eq:G_cubic}, the smallest vectors are \(G_{100}\) and \(G_{110}\). We'll look at the structure factor
+\begin{equation}
+S(G) = \sum_{i=0}^{3} f_i(G) e^{-iG\cdot r_i}
+\end{equation}
+where \(r_0 = 0\) and all \(f_i = f(G)\) since the atoms are identical. in general for \(G_{hkl}\) the structure factor is
+\begin{equation}
+S(G_{hkl}) = f(G)\left[1 + e^{-i\pi(h+l)} + e^{-i\pi(h+k)} + e^{-i\pi(k+l)}\right]
+\end{equation}
+each element equals one if the sum of the two numbers in the exponent is even. If \(h,k,l\) are all either even or odd together than this sums to \(4f(G)\). Every other case makes the sum result in \(0\) (Because flipping one of the numbers affects two elements in the sum, becoming \(2-2\)). So
+\begin{equation}
+S(G_{100}) = f(1-1-1+1) = 0 \qquad S(G_{110}) = f(1-1+1-1) = 0
+\end{equation}
+so the smaller angles from the lattice are never measured and there's no contradiction with the previous section.

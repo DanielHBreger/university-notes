@@ -1,0 +1,19 @@
+\clearpage
+\section{72 degree symmetry}
+We assume that there exists a bravais lattice \(\Lambda\) which is invariant under a rotation by angle \(72^\circ\). Since the Bravais lattice is a discrete set of points there must exist a shortest vector which isn't zero (or at least a set of shortest vectors, in which case we arbitrarily pick one) \(\vb{a}\in \Lambda\), whose length is \(\abs{\vb{a}}=a\). Therefore if we perform rotations on this vector they will also be part of the lattice:
+\begin{align}
+    \vb{a_1}=\rho\vb{a}\in\Lambda && \vb{a_2}=\rho^2\vb{a}\in\Lambda
+\end{align}
+and both must have the length \(a\). Since \(\Lambda\) is a bravais lattice with symmetry for the rotation \(\rho\) combinations of these vectors must also be in the lattice
+\begin{equation}
+    \vb{b} = \vb{a}+\vb{a_2}
+\end{equation}
+looking at the length of \(\vb{b}\):
+\begin{equation}
+    \abs{\vb{b}}^2 = \abs{\vb{a}+\vb{a_2}}^2 = a^2 + a^2 + 2a^2\cos\ins{144^\circ} = 2a^2\ins{1+\cos\ins{144^\circ}} = 0.191\cdot2a^2=0.382a^2
+\end{equation}
+so the length of \(\vb{b}\) is 
+\begin{equation}
+    \abs{\vb{b}} = 0.62a
+\end{equation}
+which contradicts the fact we chose the shortest vector, whose length is \(a\). Therefore no such lattice exists.
